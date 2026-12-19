@@ -1,0 +1,52 @@
+namespace NullEvidence.Services;
+
+internal static class SilentPlatformStory
+{
+    internal static readonly StoryRule[] Events =
+    [
+        new("S01", "Missing Persons", "The last train home",
+            "Lucia keeps asking if she should go back to Westbridge tonight. Before I call her, tell me what we actually know. Where was Isabelle last seen, and where was her pass last seen?"),
+        new("S02", "Unknown sender", "An empty box",
+            "You found the blank exit field. I used to close those files at the end of a shift. Nobody ever asked where the passengers went.", Evidence: ["R02"]),
+        new("S03", "Priya Sen", "Two dates on one pass",
+            "Put the time on the property seal beside the later scan. Now trace the bag between those dates. Who could have handled its contents?", Evidence: ["R05", "R06"]),
+        new("S04", "Missing Persons", "A minute in C2",
+            "The pianist remembers a promise. The conductor remembers an expectation. Did either of them actually see Isabelle come back?", Evidence: ["R12", "R13"]),
+        new("S05", "Unknown sender", "After eight",
+            "Read the claims officer's account out loud to the cafe owner. See how far you get before he interrupts.", Evidence: ["R19", "R21"]),
+        new("S06", "Picture desk", "Correction requested",
+            "We've pulled the caption for review. Separate the night the photograph was taken from the night someone remembers seeing the photographer.", Evidence: ["R31", "R32"]),
+        new("S07", "Missing Persons", "Family contact",
+            "Lucia asked us to read the report back to her. She stopped us at the time. 'That's when I knew she was missing. I don't know when she disappeared.'", Evidence: ["R34"]),
+        new("S08", "Priya Sen", "Night shift",
+            "I've kept the archive open for you. One thing about this line: the same minute can appear in a timetable, a statement and a receipt. Only one of those comes from a till.", MinimumClues: 8),
+        new("S09", "Missing Persons", "Second pass",
+            "The board is filling up. Pick the account you trust most and write down what would change your mind. That's the record I'd look for next.", MinimumClues: 24),
+        new("S10", "Missing Persons", "Search boundary",
+            "We've moved the search boundary beyond the railway. Mark the last confirmed point on your timeline. Leave the next line blank until you can put Isabelle there.", Objective: "journey"),
+        new("S11", "Priya Sen", "Property trail reconciled",
+            "I can account for the pass now. I've asked the desk to stop calling that scan a sighting. Lucia shouldn't have to hear another one of those calls.", Objective: "property"),
+        new("S12", "Missing Persons", "The pier interviews",
+            "We can go back to the witnesses with a specific time now. Ask each one where they stood and what they could see from there.", Objective: "witnesses"),
+        new("S13", "Housing review desk", "A seat at the hearing",
+            "We kept Isabelle's seat for her. Your records give us a reason to revisit the hearing. Who stood to gain from that chair staying empty?", Objective: "motive"),
+        new("S14", "Lucia Navarro", "Outside Westbridge",
+            "I was watching the doors. Every time they opened I lifted my hand so she'd see me. When the phone rang I still had my hand up.", Suspect: "P102"),
+        new("S15", "Theo Park", "The assignment",
+            "I wanted that story. She wanted another day to check her figures. If you're asking about Saturday, check which train I took, not what ran under my picture.", Suspect: "P103"),
+        new("S16", "Mara Ellis", "Departure signal",
+            "You look down the platform for a raised hand. You don't count every face back into the carriage. I keep thinking about that red ledger.", Suspect: "P104"),
+        new("S17", "Nico Vale", "At the counter",
+            "I remember the order because I nearly did it wrong. Phone and pass in together, seal first, call second. Check my intake time.", Suspect: "P105"),
+        new("S18", "Rhea Dizon", "Office hours",
+            "Eight o'clock. I said that the first time. If you want to know where I held appointments, look at the address on the paperwork.", Suspect: "P106"),
+        new("S19", "Jon Bell", "Paper transfers",
+            "Press hard enough and the names go through to the bottom sheet. That's the one I keep. My job ends at the interchange, not on the boat.", Suspect: "P107"),
+        new("S20", "Inez Cho", "One minute",
+            "I put my score down to make room for her tote. I thought I'd see her coming back through the glass. All I could see was my own reflection.", Suspect: "P108"),
+        new("S21", "Owen Reed", "At the gangway",
+            "There's a difference between bringing somebody to a boat and sailing with them. Count the people who boarded. Then check when the sailing notice went out.", Suspect: "P109"),
+        new("S22", "Missing Persons", "File returned for review",
+            "We're keeping Isabelle's file open. Try reading only the records you attached. Can you trace her separately from her belongings? Can you put a time on what the person you named already knew?", Attempted: true)
+    ];
+}

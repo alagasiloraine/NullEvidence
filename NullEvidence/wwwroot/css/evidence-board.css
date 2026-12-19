@@ -1,0 +1,11 @@
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; margin: var(--gap) 0; align-items: start; }
+.paper { background: #0e1925f7; border: 1px solid var(--line); border-top: 3px solid #446879; padding: 1.25rem; overflow-wrap: anywhere; scroll-margin: 2rem; }
+.paper:target { border-color: var(--accent); background: #142737; }
+.paper h2 { margin: .5rem 0; font-size: 1.25rem; }
+.paper code { display: block; }
+.paper dt { color: var(--muted); font: .85rem var(--mono); }
+.paper dd { margin: .2rem 0 .75rem; }
+.paper summary { cursor: pointer; color: var(--accent); }
+.paper a { display: block; padding: .35rem; }
+.paper a:hover { text-decoration: underline; }
+.entry { white-space: pre-wrap; border-top: 1px solid var(--line); padding-top: .7rem; }

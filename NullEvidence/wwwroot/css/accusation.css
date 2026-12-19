@@ -1,0 +1,17 @@
+.dossier { max-width: 64rem; margin: auto; }
+.dossier h1 { font-size: clamp(2rem, 6vw, 5rem); line-height: 1.05; margin: var(--gap) 0; }
+.dossier form, .dossier article { width: 100%; margin: var(--gap) 0; padding: clamp(1rem, 3vw, 2rem); background: #0d1823f7; border-top: 2px solid var(--accent); }
+.dossier fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+.dossier legend, .dossier h2 { font-size: 1.2rem; font-weight: 600; color: var(--accent); }
+.dossier small { display: block; text-align: left; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .6rem; margin: 1rem 0; }
+.choices label { display: flex; gap: .75rem; align-items: center; cursor: pointer; border: 1px solid var(--line); padding: .85rem; }
+.choices label:hover, .choices label:focus-within, .choices label:has(:checked) { background: #173344; border-color: var(--accent); }
+.choices input { flex: none; width: 1rem; height: 1rem; }
+.dossier summary { cursor: pointer; color: var(--accent); }
+.dossier dl { display: grid; grid-template-columns: auto 1fr; gap: .8rem; }
+.dossier dt { font-family: var(--mono); color: var(--accent); }
+.dossier dd { margin: 0; }
+.dossier li { margin-bottom: .6rem; }
+.dossier a:hover { text-decoration: underline; }
+.dossier .validation-summary-valid { display: none; }

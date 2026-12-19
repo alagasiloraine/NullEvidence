@@ -1,0 +1,234 @@
+@model NullEvidence.ViewModels.WorkstationViewModel
+@{
+    Layout = null;
+    var file = Model.Briefing.File;
+}
+<!DOCTYPE html>
+<html lang="en" class="@(Model.Briefing.Settings.ReducedMotion ? "still" : "")" data-accent="@Model.Briefing.Settings.Accent">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@file.Title &middot; NULL EVIDENCE</title>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+    <link rel="icon" type="image/svg+xml" href="~/images/null-evidence.svg" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/workstation.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/accents.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/workstation-day.css" asp-append-version="true" />
+</head>
+<body>
+<a class="skip" href="#focus">Skip to SQL terminal</a>
+<header>
+    <a class="home-link" asp-controller="Home" asp-action="Index" aria-label="Main menu" title="Main menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z" /></svg>
+    </a>
+    <a class="brand" asp-controller="Home" asp-action="Index">NULL <strong>EVIDENCE</strong></a>
+    <span>Case @file.DisplayNumber / @file.Title</span>
+    <nav aria-label="Investigation navigation">
+        <a asp-controller="Case" asp-action="Introduction" asp-route-id="@file.Id">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4" /></svg>
+            Briefing
+        </a>
+        <a id="board" asp-controller="Evidence" asp-action="Index">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Evidence board
+        </a>
+        @if (!file.Preview)
+        {
+            <a asp-controller="Accusation" asp-action="Index">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17 M6 20h12 M4 6h16 M6 6l-4 9h8z M18 6l-4 9h8z" /></svg>
+                Final accusation
+            </a>
+        }
+        <a asp-controller="Game" asp-action="Settings" asp-route-id="@file.Id">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+            Settings
+        </a>
+    </nav>
+    <partial name="_ThemeToggle" />
+</header>
+<div class="bar panel-bar">
+    <button class="control" type="button" data-panel="files" aria-controls="files" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>
+        Case desk
+    </button>
+    <span class="badge">
+        <span class="case-status">@(file.Preview ? "Preview" : "Active")</span>
+        <span class="table-count">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>
+            @Model.Tables.Count tables
+        </span>
+    </span>
+    <button class="control" type="button" data-panel="feed" aria-controls="feed" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4m-4 8h4m4-8h5m-5 4h5m-5 4h3"/></svg>
+        <span>Activity<span class="journal-label"> &amp; Journal</span></span>
+        <span id="unread" hidden></span>
+    </button>
+</div>
+<div class="desk">
+    <aside id="files" aria-label="Case desk">
+        <details open class="objectives">
+            @{ var completed = Model.Goals.Count(g => g.Complete); }
+            <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+                Objectives <span class="goal-count" role="status"><span id="goals-done">@completed</span> / @Model.Goals.Count</span>
+            </summary>
+            <progress id="goal-progress" aria-label="Objectives completed" value="@completed" max="@Model.Goals.Count"></progress>
+            <ol role="list">
+                @foreach (var goal in Model.Goals)
+                {
+                    <li id="goal-@goal.Id" data-complete="@(goal.Complete ? "yes" : "no")">
+                        <span>@goal.Text</span>
+                        <span class="goal-complete"><span aria-hidden="true">&#10003;</span> Complete</span>
+                    </li>
+                }
+            </ol>
+        </details>
+        @if (Model.Briefing.Hints is { Count: > 0 } hints)
+        {
+            <details id="hints">
+                <summary>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>
+                    Optional hints <span class="desk-count">@hints.Count</span>
+                </summary>
+                @for (var i = 0; i < hints.Count; i++)
+                {
+                    <details class="nested">
+                        <summary>Hint @(i + 1)</summary>
+                        <p>@hints[i]</p>
+                    </details>
+                }
+            </details>
+        }
+        <details open class="schema">
+            <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>
+                Database explorer <span class="desk-count">@Model.Tables.Count</span>
+            </summary>
+            @foreach (var table in Model.Tables)
+            {
+                <details class="nested">
+                    <summary>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></svg>
+                        @table.Key
+                    </summary>
+                    @foreach (var field in table.Value)
+                    {
+                        <div class="field">
+                            <span>@field.Name</span>
+                            <small>(@(field.PrimaryKey ? "PK, " : "")@field.Type, @(field.NotNull ? "NOT NULL" : "NULL"))</small>
+                        </div>
+                    }
+                </details>
+            }
+        </details>
+        <details class="suspects">
+            <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 2a6 6 0 0 1 4 6"/></svg>
+                Suspects <span class="desk-count">@Model.Briefing.Suspects.Count</span>
+            </summary>
+            @foreach (var person in Model.Briefing.Suspects)
+            {
+                var reviewed = Model.ReviewedSuspects.Contains(person.Id);
+                <details class="nested">
+                    <summary>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                        @person.Name
+                    </summary>
+                    <p>@person.Id / @person.Department</p><p>@person.Statement</p>
+                    <button class="control review" data-suspect="@person.Id" disabled="@reviewed">@(reviewed ? "Reviewed" : "Review statement")</button>
+                </details>
+            }
+        </details>
+        <details>
+            <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l3 3h8v11zM3 11h18"/></svg>
+                Evidence <span class="desk-count clue-count">@Model.Evidence.Count</span>
+            </summary>
+            <div class="clues">
+                @if (Model.Evidence.Count == 0) { <p>Include the primary key and relevant facts in the same row.</p> }
+                @foreach (var clue in Model.Evidence) { <a asp-controller="Evidence" asp-action="Index" asp-fragment="@clue.Id">@clue.Id &middot; @clue.Title</a> }
+            </div>
+        </details>
+        <button class="control" id="journal" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4m-4 8h4m4-8h5m-5 4h3"/></svg>
+            Investigation journal
+        </button>
+    </aside>
+    <main>
+        <div class="bar"><h1>SQL terminal</h1><button class="control" id="focus" aria-keyshortcuts="Alt+Q">Focus <kbd>Alt + Q</kbd></button></div>
+        <div id="editor" data-base="@Url.Content("~/lib/monaco-editor/vs")" data-size="@Model.Briefing.Settings.EditorFontSize" data-save="@Model.Id"
+             data-lines="@(Model.Briefing.Settings.HideLineNumbers ? "off" : "on")" data-wrap="@(Model.Briefing.Settings.DisableWrap ? "off" : "on")">
+            <textarea aria-label="SQL draft" spellcheck="false" placeholder="Write a query&hellip;"></textarea>
+        </div>
+        <div class="bar">
+            <span role="status" id="status">Read only &middot; Ctrl + Enter</span>
+            <form id="query" asp-controller="Query" asp-action="Execute" asp-route-id="@Model.Id" method="post">
+                <button class="control" type="button" id="cancel" hidden>Cancel</button>
+                <button class="control" id="execute" type="submit" title="Run selected SQL or all queries (Ctrl + Enter)" aria-keyshortcuts="Control+Enter Meta+Enter" disabled>Execute Query</button>
+            </form>
+        </div>
+        <div id="results-divider" role="separator" tabindex="0" aria-orientation="horizontal"
+             aria-label="Resize results pane" aria-controls="results history" aria-valuenow="40"
+             aria-valuemin="10" aria-valuemax="90" title="Drag up or down to resize results. Double-click to reset."></div>
+        <div class="switch">
+            <a id="discovery" role="status" asp-controller="Evidence" asp-action="Index"></a>
+            <button class="control" data-view="results" aria-controls="results" aria-pressed="true">Results</button>
+            <button class="control" data-view="history" aria-controls="history" aria-pressed="false">History (@Model.History.Count)</button>
+        </div>
+        <section id="results" aria-label="Query results" tabindex="0"><p class="empty-results">Run selected SQL or up to 5 queries separated by semicolons.<small>Per query: 500 rows &middot; 3 seconds</small></p></section>
+        <section id="history" aria-label="Recent query history" hidden>
+            @if (Model.History.Count == 0) { <p>No queries executed.</p> }
+            @foreach (var sql in Model.History) { <button class="control recall">@sql</button> }
+        </section>
+    </main>
+    <aside id="feed" aria-label="Activity and journal">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Investigation activity</h2>
+        <p class="badge">Case opened &middot; <time id="case-opened" datetime="@DateTime.SpecifyKind(Model.StartedUtc, DateTimeKind.Utc).ToString("yyyy-MM-ddTHH:mm:ss.fffZ", System.Globalization.CultureInfo.InvariantCulture)">@Model.StartedUtc.ToString("yyyy-MM-dd HH:mm") UTC</time></p>
+        <div class="activity-stats">
+            <span>Journal <b id="note-count">@Model.Notes.Count</b></span>
+            <span>Clues <b class="clue-count">@Model.Evidence.Count</b></span>
+        </div>
+        @if (Model.Briefing.Missing is { } missing)
+        {
+            <h2>Missing person</h2>
+            <p>@missing.Name / @missing.Train</p>
+            <p>Include the primary key and relevant facts together to collect a clue.</p>
+        }
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Developments</h2>
+        <div id="dispatches" data-sync="@Url.Action("Sync", "Story", new { id = Model.Id })" data-read="@Url.Action("Read", "Story", new { id = Model.Id })"></div>
+        <script type="application/json" id="prior-dispatches">@Json.Serialize(Model.Dispatches)</script>
+        <template id="dispatch-card">
+            <details class="dispatch">
+                <summary><span></span><b></b></summary>
+                <p></p>
+                <button class="control" type="button">Mark read</button>
+            </details>
+        </template>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Discovered clues</h2>
+        <div class="clues">
+            @if (Model.Evidence.Count == 0) { <p>No discoveries yet.</p> }
+            @foreach (var clue in Model.Evidence) { <a asp-controller="Evidence" asp-action="Index" asp-fragment="@clue.Id">@clue.Id &middot; @clue.Title</a> }
+        </div>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4m-4 8h4m4-8h5m-5 4h5m-5 4h3"/></svg>Investigation journal</h2>
+        <form asp-action="Note" asp-route-id="@Model.Id" method="post">
+            <textarea name="body" aria-label="Journal note" placeholder="Record a deduction&hellip;" rows="4" required maxlength="2000"></textarea>
+            <div class="note-actions">
+                <span role="status" id="notice"></span>
+                <button class="control" type="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>Save note
+                </button>
+            </div>
+        </form>
+        <div id="notes">@foreach (var note in Model.Notes) { <p>@note</p> }</div>
+    </aside>
+</div>
+<div id="transmission" role="status" aria-live="polite"></div>
+<partial name="_Audio" model="Model.Briefing.Settings" />
+<script type="application/json" id="sql-schema">@Json.Serialize(Model.Tables.Select(t => new { table = t.Key, columns = t.Value.Select(c => c.Name) }))</script>
+<script src="~/js/sql-assist.js" asp-append-version="true"></script>
+<script src="~/lib/monaco-editor/vs/loader.js"></script>
+<script src="~/js/workstation.js" asp-append-version="true"></script>
+</body>
+</html>

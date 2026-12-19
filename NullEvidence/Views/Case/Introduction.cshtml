@@ -1,0 +1,82 @@
+@model NullEvidence.ViewModels.CaseIntroductionViewModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = Model.File.Title;
+    ViewData["MotionClass"] = Model.Settings.ReducedMotion ? "still" : "";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/case-files.css" asp-append-version="true" />
+}
+<div class="files">
+    <a class="game-button back" asp-action="Index">Case files</a>
+    <a class="game-button back" asp-controller="Home" asp-action="Index">Main menu</a>
+    <h1>@Model.File.Title</h1>
+    <div class="stamp">Case @Model.File.DisplayNumber / @Model.File.Difficulty / @Model.File.Status &middot; @Model.DateLocation</div>
+    @if (Model.Missing is { } person)
+    {
+        <section class="rail-dossier" aria-label="Missing person">
+            <div>
+                <div class="stamp">Missing person / @person.Age years old</div>
+                <h2>@person.Name</h2>
+                @person.Occupation
+            </div>
+            <div class="rail-stop"><small>Entry @person.EntryTime</small>@person.Origin</div>
+            <strong>@person.Train</strong>
+            <div class="rail-stop"><small>Expected @person.DueTime</small>@person.Destination</div>
+        </section>
+    }
+    @if (Model.File.Preview)
+    {
+        <p role="status">Investigation preview: collect evidence, review statements and follow new dispatches. Final accusations are not available yet.</p>
+    }
+    @if (TempData["Notice"] is string notice)
+    {
+        <p role="status">@notice</p>
+    }
+    <div class="files-grid briefing">
+        <article class="folder available">
+            <h2>Incident report</h2>
+            <p>@Model.Report</p>
+            <p>@Model.Background</p>
+            <h2>Initial evidence</h2>
+            <p>@Model.InitialEvidence</p>
+            <h2>Optional objectives</h2>
+            <ul>
+                @foreach (var objective in Model.Objectives)
+                {
+                    <li>@objective</li>
+                }
+            </ul>
+            @if (Model.File.Completed)
+            {
+                <p><a class="game-button" asp-controller="Accusation" asp-action="Verdict" asp-route-caseId="@Model.File.Id">Review closed case and reconstruction</a></p>
+                @if (!Model.File.Active)
+                {
+                    <p>Reopening creates a separate investigation with an empty journal and evidence board.</p>
+                }
+            }
+            @if (Model.File.Active)
+            {
+                <p role="status">Investigation active · Briefing saved</p>
+                <a class="action game-button primary" asp-controller="Investigation" asp-action="Workstation" asp-route-caseId="@Model.File.Id">Open workstation</a>
+            }
+            else
+            {
+                <form asp-action="Start" asp-route-id="@Model.File.Id" method="post">
+                    <button class="game-button primary" type="submit">@(Model.File.Preview ? "Begin preview" : Model.File.Completed ? "REOPEN INVESTIGATION" : "BEGIN INVESTIGATION")</button>
+                </form>
+            }
+        </article>
+        <section class="folder">
+            <h2>@(Model.Missing is not null ? "Persons of interest" : "Known suspects")</h2>
+            <p>Preliminary statements · Not independently verified</p>
+            @foreach (var suspect in Model.Suspects)
+            {
+                <details>
+                    <summary>@suspect.Name <span class="stamp">@suspect.Id / @suspect.Department</span></summary>
+                    <p>@suspect.Statement</p>
+                </details>
+            }
+        </section>
+    </div>
+</div>

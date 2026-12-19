@@ -1,0 +1,25 @@
+[data-theme=day] body { color: var(--text); }
+[data-theme=day] header, [data-theme=day] body > .bar, [data-theme=day] main > .bar,
+[data-theme=day] #results-divider { background: var(--ink); }
+[data-theme=day] header span, [data-theme=day] .brand, [data-theme=day] form textarea,
+[data-theme=day] #editor > textarea { color: var(--text); }
+[data-theme=day] header a:not(.brand), [data-theme=day] .control:not([data-panel], [data-view], #focus) {
+    background: var(--panel); border-color: var(--line); color: var(--text);
+}
+[data-theme=day] header a:not(.brand):is(:hover, :focus-visible), [data-theme=day] .control:enabled:hover,
+[data-theme=day] .panel-bar .control:focus-visible { background: var(--hover); color: var(--accent); border-color: var(--accent); }
+[data-theme=day] :is(h2, aside > details > summary, #results th) { background: #e8eff6; }
+[data-theme=day] summary:hover, [data-theme=day] #results tr:hover,
+[data-theme=day] #results > details > summary:hover { background: var(--hover); color: var(--accent); }
+[data-theme=day] .goal-count, [data-theme=day] .dispatch.unread, [data-theme=day] #discovery,
+[data-theme=day] #transmission:not(:empty) { background: var(--hover); }
+[data-theme=day] .goal-complete, [data-theme=day] .objectives li[data-complete=yes]::before {
+    color: #126044; background: #d8f5e8; border-color: #8fcbb3;
+}
+[data-theme=day] .panel-bar .badge { --status: #08704f; --status-glow: rgba(8, 112, 79, .14); background: var(--panel); }
+[data-theme=day] kbd, [data-theme=day] .objectives li::before { border-color: #a9bdcb; }
+[data-theme=day] #execute:enabled { background: var(--accent); color: white; border-color: var(--accent); }
+[data-theme=day] #execute:enabled:hover { filter: brightness(.9); }
+[data-theme=day] #cancel, [data-theme=day] #results [role=alert] { color: #ac2335; }
+[data-theme=day] #results .limit { color: #884900; }
+[data-theme=day] :is(aside, main section, #results .result-grid) { scrollbar-color: #90a6b9 transparent; }

@@ -1,0 +1,7 @@
+[data-accent="Cyan"] { --accent: #8dd9ed; }
+[data-accent="Emerald"] { --accent: #82e6bd; }
+[data-accent="Amber"] { --accent: #f4c578; }
+[data-accent="Violet"] { --accent: #c7afff; }
+html[data-accent]:not([data-accent="Cyan"]) :is(.menu a:first-child, .game-button.primary:enabled, a.game-button.primary) {
+    background: linear-gradient(110deg, color-mix(in srgb, var(--accent), white 25%), var(--accent));
+}

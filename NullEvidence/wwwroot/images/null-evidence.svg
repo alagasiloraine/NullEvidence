@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Null Evidence</title>
+  <rect width="32" height="32" rx="7" fill="#0c1825"/>
+  <path d="M4 24V8h3.5L13 17V8h3.5v16H13L7.5 15v9Z" fill="#f2f8fc"/>
+  <path d="M19 8h9v3.5h-9zm0 6.25h7v3.5h-7zm0 6.25h9V24h-9z" fill="#82e3f6"/>
+</svg>

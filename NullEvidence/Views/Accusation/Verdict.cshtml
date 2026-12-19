@@ -1,0 +1,57 @@
+@model NullEvidence.ViewModels.VerdictViewModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = Model.Attempt.Outcome;
+    ViewData["MotionClass"] = Model.ReducedMotion ? "still" : "";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/accusation.css" asp-append-version="true" />
+}
+<div class="dossier">
+    <small>Case @Model.DisplayNumber / Finding &middot; @Model.Attempt.SubmittedUtc.ToString("yyyy-MM-dd HH:mm") UTC</small>
+    <h1>@Model.Attempt.Outcome</h1>
+    <article>
+        <h2>Accused: @Model.Attempt.Name</h2>
+        <p>@Model.Feedback</p>
+        @if (Model.Score is { } score)
+        {
+            <h2 id="case-score">@score.Total/100 &middot; @score.Rating</h2>
+            <p>Solved: @NullEvidence.ViewModels.InvestigationScore.SolvedPoints/60 &middot; Evidence: @score.EvidencePoints/20 &middot; Accuracy: @score.AccuracyPoints/20</p>
+            <p><a asp-controller="Game" asp-action="Profile">Investigator Profile</a> &middot; Only your best score for each case counts toward XP.</p>
+        }
+        <details>
+            <summary>Submitted evidence (@Model.Evidence.Count)</summary>
+            <ul>@foreach (var clue in Model.Evidence) { <li>@clue.Id · @clue.Title</li> }</ul>
+        </details>
+        @if (Model.Resolution is { } resolution)
+        {
+            <h2>Motive and method</h2>
+            <p>@resolution.Motive</p>
+            <p>@resolution.Method</p>
+            <h2>Reconstruction · @resolution.TimelineDate</h2>
+            <dl>
+                @foreach (var entry in resolution.TimelineLocal)
+                {
+                    <dt>@entry.Key</dt><dd>@entry.Value</dd>
+                }
+            </dl>
+            <h2>What the other records meant</h2>
+            <ul>@foreach (var explanation in resolution.Misdirection) { <li>@explanation</li> }</ul>
+            @if (resolution.ClosingMessage is { } message)
+            {
+                <h2>Final dispatch</h2>
+                <p>@message</p>
+            }
+        }
+    </article>
+    @if (Model.Active)
+    {
+        <a class="game-button primary" asp-controller="Investigation" asp-action="Workstation">Continue investigation</a>
+        <a class="game-button" asp-action="Index">Review accusation</a>
+    }
+    else
+    {
+        <a class="game-button primary" asp-controller="Case" asp-action="Introduction" asp-route-id="@Model.CaseId">Case briefing and replay</a>
+    }
+    <a class="game-button back" asp-controller="Home" asp-action="Index">Main menu</a>
+</div>

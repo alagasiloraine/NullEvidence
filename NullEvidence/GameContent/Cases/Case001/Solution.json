@@ -1,0 +1,32 @@
+{
+  "caseId": "001",
+  "culpritId": "EMP004",
+  "motive": "Arden Quay paid for advance sight of the duplicate billing inquiry. The dispatch lead's own berth contracts were under review.",
+  "method": "The lead sent Northstar on a borrowed tablet, falsely signed the paper return and submitted a retrospective correction naming the inventory analyst. AccessLogs reflects the revised night book.",
+  "timelineDate": "2026-10-15",
+  "timelineLocal": {
+    "19:22": "Authorized escrow copy.",
+    "21:12": "Borrower signs for L-17.",
+    "23:35": "Routine freight manifest.",
+    "23:40": "False return, disputed three minutes later.",
+    "23:47": "Dossier opened in Dispatch while analyst is in Inventory.",
+    "23:49": "External delivery. Records retains original carbon.",
+    "23:52": "Delivery-linked balance clears.",
+    "23:55": "Operator correction shifts blame to the analyst.",
+    "23:57": "Tablet returned."
+  },
+  "proofPolicy": "Correct suspect plus every group. Accept any complete alternative per group. Keys are table:primaryKey.",
+  "proofGroups": [
+    {"deduction":"External Northstar delivery and device","alternatives":[["FileTransfers:8304","AccessLogs:8211"]]},
+    {"deduction":"Actual operator at delivery, not registered owner","alternatives":[["SecurityLogs:8606"],["SecurityLogs:8601","SecurityLogs:8608","ArchivedRecords:8805"]]},
+    {"deduction":"Reconcile the operator versions and establish the frame","alternatives":[["ArchivedRecords:8805","ArchivedRecords:8806"]]},
+    {"deduction":"Tie recipient payment to delivery or conditional advance","alternatives":[["FinancialTransactions:8708"],["FinancialTransactions:8704","ArchivedRecords:8803"]]}
+  ],
+  "misdirection": [
+    "EMP001: 8211 names him after revision. Observation 8605 and desk record 8212 corroborate his location.",
+    "EMP002: exception 8501 unused per 8607.",
+    "EMP003: reimbursement 8701 reversed by 8702; 8301 authorized by 8802.",
+    "EMP005: custodian, not borrower. 8604 places her in the lobby with L-12.",
+    "EMP006: cancellation after the supervisor started at 18:00 despite his recollection. 8502 and 8807 explain overtime."
+  ]
+}

@@ -1,0 +1,3 @@
+@model NullEvidence.ViewModels.SettingsViewModel
+<script src="~/js/audio.js" asp-append-version="true" data-volume="@Model.Volume"
+        data-rain="@(Model.AmbientRain ? "on" : "off")" data-effects="@(Model.SoundEffects ? "on" : "off")"></script>

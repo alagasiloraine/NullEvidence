@@ -1,0 +1,53 @@
+@model NullEvidence.ViewModels.AccusationViewModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "Final accusation";
+    ViewData["MotionClass"] = Model.Briefing.Settings.ReducedMotion ? "still" : "";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/accusation.css" asp-append-version="true" />
+}
+<div class="dossier">
+    <a class="game-button back" asp-controller="Investigation" asp-action="Workstation">Workstation</a>
+    <a class="game-button" asp-controller="Evidence" asp-action="Index">Evidence board</a>
+    <h1>Final accusation</h1>
+    <small>Case @Model.Briefing.File.DisplayNumber / @Model.Briefing.File.Title</small>
+    <form asp-action="Submit" method="post">
+        <input type="hidden" name="InvestigationId" value="@Model.Id" />
+        <div asp-validation-summary="All" role="alert"></div>
+        <fieldset>
+            <legend>01 / Who is responsible?</legend>
+            <div class="choices">
+                @foreach (var person in Model.Briefing.Suspects)
+                {
+                    <label><input type="radio" name="SuspectId" value="@person.Id" checked="@(Model.Selection.SuspectId == person.Id)" required />
+                        <span>@person.Name <small>@person.Id · @person.Department</small></span></label>
+                }
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>02 / Supporting evidence</legend>
+            <p>@Model.Briefing.ProofPrompt Only the evidence you attach will be considered.</p>
+            @if (Model.Evidence.Count == 0)
+            {
+                <p>No evidence collected. Return to the workstation to investigate.</p>
+            }
+            <div class="choices">
+                @foreach (var clue in Model.Evidence)
+                {
+                    <label><input type="checkbox" name="EvidenceIds" value="@clue.Id" checked="@Model.Selection.EvidenceIds.Contains(clue.Id)" /> @clue.Id · @clue.Title</label>
+                }
+            </div>
+        </fieldset>
+        <p>Each submission is recorded. An unsuccessful accusation leaves the investigation open.</p>
+        <button class="game-button primary" type="submit" disabled="@(Model.Evidence.Count == 0)">Submit accusation</button>
+    </form>
+    @if (Model.Attempts.Count > 0)
+    {
+        <h2>Previous attempts</h2>
+        @foreach (var attempt in Model.Attempts)
+        {
+            <p><a asp-action="Verdict" asp-route-id="@attempt.Id">@attempt.SubmittedUtc.ToString("yyyy-MM-dd HH:mm") UTC · @attempt.Name · @attempt.Outcome</a></p>
+        }
+    }
+</div>

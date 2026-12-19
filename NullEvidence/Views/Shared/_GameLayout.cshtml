@@ -1,0 +1,32 @@
+@inject NullEvidence.Services.GameService Game
+@{
+    var preferences = await Game.GetSettingsAsync(Context.RequestAborted);
+}
+<!DOCTYPE html>
+<html lang="en" class="@ViewData["MotionClass"]" data-accent="@preferences.Accent">
+<head>
+    <meta charset="utf-8" />
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · NULL EVIDENCE</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/null-evidence.svg" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/game-theme.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/main-menu.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/accents.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+</head>
+<body class="game-shell">
+    <div class="scene" aria-hidden="true"></div>
+    <header>
+        <span><b class="mark" aria-hidden="true"></b> Investigations Division</span>
+        <span class="local">Local archive</span>
+        <partial name="_ThemeToggle" />
+    </header>
+    <main>@RenderBody()</main>
+    <footer><span>NE / 01</span><span>Restricted access</span></footer>
+    <partial name="_Audio" model="preferences" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

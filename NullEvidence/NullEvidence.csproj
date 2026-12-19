@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.23" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.23" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.23" PrivateAssets="all" />
+    <EmbeddedResource Include="Data/Cases/Case001/Schema.sql" />
+    <EmbeddedResource Include="Data/Cases/Case001/Seed.sql" />
+    <Content Remove="GameContent/Cases/Case001/Solution.json" />
+    <EmbeddedResource Include="GameContent/Cases/Case001/Solution.json" />
+    <EmbeddedResource Include="Data/Cases/Case002/Schema.sql" />
+    <EmbeddedResource Include="Data/Cases/Case002/Seed.sql" />
+    <Content Remove="GameContent/Cases/Case002/Solution.json" />
+    <EmbeddedResource Include="GameContent/Cases/Case002/Solution.json" />
+    <EmbeddedResource Include="Data/Cases/Case003/Schema.sql" />
+    <EmbeddedResource Include="Data/Cases/Case003/Seed.sql" />
+    <Content Remove="GameContent/Cases/Case003/Solution.json" />
+    <EmbeddedResource Include="GameContent/Cases/Case003/Solution.json" />
+  </ItemGroup>
+
+</Project>

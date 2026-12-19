@@ -1,0 +1,48 @@
+@model NullEvidence.ViewModels.EvidenceBoardViewModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "Evidence board";
+    ViewData["MotionClass"] = Model.ReducedMotion ? "still" : "";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/evidence-board.css" asp-append-version="true" />
+}
+<a class="game-button back" asp-controller="Investigation" asp-action="Workstation">Workstation</a>
+@if (Model.CanAccuse)
+{
+    <a class="game-button primary" asp-controller="Accusation" asp-action="Index">Final accusation</a>
+}
+<h1 class="settings">Evidence board</h1>
+<p>Case @Model.DisplayNumber / @Model.Cards.Count collected &middot; Links indicate a shared subject or person, not guilt.</p>
+@if (Model.Cards.Count == 0)
+{
+    <p class="paper">No discoveries yet. Include the record’s primary key and the relevant facts together in your results. Counts alone do not identify a record.</p>
+}
+<div class="board">
+@foreach (var card in Model.Cards)
+{
+    <article class="paper" id="@card.Id" tabindex="-1">
+        <small>@card.Id / @card.Category · @card.FoundUtc.ToString("yyyy-MM-dd HH:mm") UTC</small>
+        <h2>@card.Title</h2>
+        <code>@card.Source</code>
+        <dl>
+            @foreach (var fact in card.Facts)
+            {
+                <dt>@fact.Key</dt><dd>@(fact.Value ?? "Not recorded (NULL)")</dd>
+            }
+        </dl>
+        @if (card.Suspects.Length > 0) { <p>Related: @string.Join(", ", card.Suspects)</p> }
+        @if (card.Related.Count > 0)
+        {
+            <details><summary>Connections (@card.Related.Count)</summary>
+                @foreach (var link in card.Related) { <a href="#@link.Id">@link.Id · @link.Title</a> }
+            </details>
+        }
+    </article>
+}
+</div>
+<section class="paper">
+    <h2>Investigation journal</h2>
+    @if (Model.Notes.Count == 0) { <p>No notes yet.</p> }
+    @foreach (var note in Model.Notes) { <p class="entry">@note</p> }
+</section>

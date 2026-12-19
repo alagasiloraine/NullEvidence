@@ -1,0 +1,25 @@
+.profile { overflow-wrap: anywhere; }
+.profile strong, .profile dd, .career-history a { color: var(--accent); }
+.profile progress { display: block; width: 100%; height: .6rem; margin-top: .8rem; accent-color: var(--accent); }
+.profile dl { display: grid; grid-template-columns: 1fr auto; gap: .8rem; margin-bottom: 0; }
+.profile dd { margin: 0; text-align: right; font-family: var(--mono); }
+.career-history, .achievements { margin-top: var(--gap); }
+.achievements h2 { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.achievements ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.achievements li { display: flex; flex-direction: column; margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.medal-heading, .medal-stats { display: flex; align-items: center; gap: .85rem; }
+.medal { flex: none; position: relative; width: 3rem; padding-bottom: .6rem; color: #263341; }
+.medal::before { content: ''; position: absolute; inset: 55% 12% 0; background: #536677; clip-path: polygon(15% 0, 85% 0, 100% 100%, 74% 80%, 55% 100%, 50% 47%, 45% 100%, 26% 80%, 0 100%); }
+.medal svg { position: relative; display: block; width: 100%; border-radius: 50%; background-image: conic-gradient(#ffd166 0 var(--filled), #8996a3 var(--filled) 100%); box-shadow: inset 0 1px 2px #ffffff66, inset 0 -2px 3px #0004, 0 3px 6px #0003; }
+.medal-stats { justify-content: space-between; margin-top: auto; font: .82rem var(--mono); color: var(--muted); }
+.medal-stats b { color: var(--text); }
+.achievements h3 { margin: .2rem 0 0; font-size: 1rem; line-height: 1.35; }
+.achievements p { margin: .4rem 0 .8rem; }
+.achievements progress { margin-top: .5rem; height: .35rem; accent-color: #ffd166; }
+.achievements .earned { border-color: #96743e; background: #1d2022; }
+.achievements .earned .stamp, .earned .medal-stats b { color: #ffd166; }
+.earned .medal { color: #754810; }
+.earned .medal::before { background: #c8892b; }
+.earned .medal svg { box-shadow: inset 0 1px 3px #fff7, inset 0 -3px 5px #b67813, 0 0 14px #ffc35029; }
+.career-history article { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.career-history .stamp { font-size: .75rem; }

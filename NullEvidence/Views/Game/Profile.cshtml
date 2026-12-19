@@ -1,0 +1,103 @@
+@model NullEvidence.ViewModels.ProfileViewModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "Investigator Profile";
+    ViewData["MotionClass"] = Model.ReducedMotion ? "still" : "";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/case-files.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+}
+<div class="files profile">
+    <a class="game-button back" asp-controller="Home" asp-action="Index">Main menu</a>
+    <a class="game-button" asp-controller="Case" asp-action="Index">Case files</a>
+    <h1>Investigator Profile</h1>
+    <div class="files-grid">
+        <section class="folder available">
+            <div class="stamp">@Model.Name &middot; Career rank</div>
+            <h2 id="rank">@Model.Rank</h2>
+            <strong id="xp">@Model.Experience XP</strong>
+            @if (Model.NextThreshold is int target)
+            {
+                <progress aria-label="Career experience" value="@Model.Experience" max="@target"></progress>
+                <p>@(target - Model.Experience) XP to @Model.NextRank</p>
+            }
+            else
+            {
+                <p>Highest rank reached</p>
+            }
+            <details>
+                <summary>How scoring works</summary>
+                <p>Solving a case earns 60 points. Find all clues for up to 20 more, proportional to the share discovered and rounded down. Accuracy starts at 20 and drops by 5 for each unsuccessful accusation, down to zero.</p>
+                <p>Only your best score per case counts toward XP. Hints, time and SQL experiments cost nothing. Rank does not unlock cases; successful verdicts do.</p>
+            </details>
+        </section>
+        <section class="folder">
+            <h2>Career statistics</h2>
+            <dl>
+                <dt>Distinct cases solved</dt><dd>@Model.CasesSolved</dd>
+                <dt>Completed runs</dt><dd>@Model.History.Count</dd>
+                <dt>Active investigations</dt><dd>@Model.ActiveRuns</dd>
+                <dt>Clues across all runs</dt><dd>@Model.Clues</dd>
+                <dt>SQL queries</dt><dd>@Model.Queries</dd>
+                <dt>Correct accusations</dt><dd>@Model.CorrectAttempts / @Model.Attempts</dd>
+            </dl>
+        </section>
+    </div>
+    <section class="folder achievements" aria-labelledby="achievements-title">
+        <h2 id="achievements-title">Achievements <span class="stamp">@Model.Achievements.Count(a => a.Unlocked) of @Model.Achievements.Count unlocked</span></h2>
+        <ul>
+            @foreach (var badge in Model.Achievements)
+            {
+                var percent = Math.Clamp(100 * badge.Progress / badge.Target, 0, 100);
+                <li class="@(badge.Unlocked ? "earned" : "pending")">
+                    <div class="medal-heading">
+                        <div class="medal" style="--filled: @(percent)%" aria-hidden="true">
+                            <svg viewBox="0 0 48 48">
+                                <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" />
+                                <path fill="currentColor" d="M24 9l4.5 9.6L39 20l-7.7 7.4L33 38l-9-5-9 5 1.7-10.6L9 20l10.5-1.4Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="stamp">@(badge.Unlocked ? "Unlocked" : "Locked")</div>
+                            <h3>@badge.Name</h3>
+                        </div>
+                    </div>
+                    <p>@badge.Requirement</p>
+                    <div class="medal-stats"><span>@badge.Progress / @badge.Target</span><b>@(percent)%</b></div>
+                    @if (!badge.Unlocked)
+                    {
+                        <progress aria-label="@badge.Name" value="@badge.Progress" max="@badge.Target"></progress>
+                    }
+                </li>
+            }
+        </ul>
+    </section>
+    <section class="folder career-history">
+        <h2>Completion history</h2>
+        @if (Model.History.Count == 0)
+        {
+            <p>Your first solved investigation will appear here.</p>
+        }
+        @foreach (var run in Model.History)
+        {
+            <article>
+                <div>
+                    <div class="stamp">Case @run.DisplayNumber &middot; @(run.CompletedUtc?.ToString("yyyy-MM-dd HH:mm 'UTC'") ?? "Completed")</div>
+                    @if (run.VerdictId is Guid verdict)
+                    {
+                        <a asp-controller="Accusation" asp-action="Verdict" asp-route-caseId="@run.CaseId" asp-route-id="@verdict">@run.Title</a>
+                    }
+                    else
+                    {
+                        @run.Title
+                    }
+                </div>
+                <div>
+                    <strong>@run.Score.Total/100 &middot; @run.Score.Rating</strong>
+                    @if (run.PersonalBest) { <div class="stamp">Personal best</div> }
+                </div>
+            </article>
+        }
+    </section>
+</div>

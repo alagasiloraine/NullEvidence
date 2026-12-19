@@ -1,0 +1,38 @@
+{
+  "caseId": "002",
+  "culpritId": "P106",
+  "suspectIds": ["P102","P103","P104","P105","P106","P107","P108","P109"],
+  "identifierConvention": "P followed by Passengers.PassengerId, including employees. EmployeeId is a separate roster key.",
+  "motive": "Rhea Dizon needed Isabelle and her original ledger absent from Monday's hearing. Approval of duplicate H-17 invoices protected her undeclared referral payment and released a bonus.",
+  "method": "Dizon invented an island signing session and promised a return she knew was impossible. Isabelle left N47 voluntarily and travelled under W-83. She was stranded at Gull House, safe but unable to call. Her abandoned pass was inventoried separately at Saltworks. The evidence establishes deliberate deception, not an abduction or the involvement of the ferry agent.",
+  "timelineDate": "21-24 November 2026 / Greyhaven local time",
+  "timelineLocal": {
+    "21 Nov 14:22": "Isabelle tells the claims officer she will challenge H-17.",
+    "21 Nov 16:20": "Dizon acknowledges the suspension and reserves a one-way crossing.",
+    "21 Nov 20:22": "She promises an immediate return from a fictitious signing.",
+    "21 Nov 22:14": "Isabelle enters Central and boards N47, carriage C2.",
+    "21 Nov 22:36": "She leaves her tote with the pianist and steps off at Lantern Pier.",
+    "21 Nov 22:38": "The interchange records both signatures on W-83.",
+    "21 Nov 22:44": "Isabelle sails alone. Her belongings reach Westbridge on the train.",
+    "22 Nov 06:47": "Lucia reports her sister missing.",
+    "23 Nov 09:18": "Hearing over, the release bonus posts.",
+    "24 Nov 09:13": "The depot clerk inventories the card, not a passenger journey.",
+    "24 Nov 11:20": "The harbour relays the welfare slip confirming Isabelle is alive."
+  },
+  "proofGroups": [
+    {"deduction":"Explain why a card appeared at a closed station", "alternatives":[["TicketTransactions:9010","LostAndFound:9202","IncidentReports:9704"],["TicketTransactions:9010","ArchivedRecords:9806","WitnessStatements:9409"]]},
+    {"deduction":"Establish the real interchange and destination", "alternatives":[["IncidentReports:9702","IncidentReports:9707","IncidentReports:9705"],["ArchivedRecords:9804","IncidentReports:9707","ArchivedRecords:9807"]]},
+    {"deduction":"Show knowing deception, not a mistaken forecast", "alternatives":[["Messages:9506","Messages:9513"],["Messages:9506","ArchivedRecords:9802"]]},
+    {"deduction":"Connect the hearing to personal benefit", "alternatives":[["Messages:9504","FinancialTransactions:9605","IncidentReports:9706"],["ArchivedRecords:9803","FinancialTransactions:9603","IncidentReports:9706"]]}
+  ],
+  "closingMessage": "Lucia asked me to call her the moment we had word. I read her the welfare slip from the harbour. She made me read it twice. Then she asked a question I could finally answer: 'Do I still need to wait at Westbridge?'",
+  "misdirection": [
+    "Lucia's argument concerned a lease; the ledger explains why it mattered.",
+    "Theo's photograph was taken the previous evening. His actual train was N41.",
+    "Mara followed the manager's direction not to delay the train.",
+    "Nico recorded the sealed pass. The depot intake independently corroborates his account.",
+    "Jon's reimbursement refers to W-82, not W-83.",
+    "Inez left a score on the same train but exited at Westbridge.",
+    "Owen received a normal fare and explicitly warned the booker about the suspension."
+  ]
+}

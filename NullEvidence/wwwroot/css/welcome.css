@@ -1,0 +1,37 @@
+#welcome {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 1rem; border: 0; text-align: center; color: var(--text);
+    background-image: radial-gradient(ellipse at 50% 40%, #123249b8, #070d14 76%),
+        linear-gradient(#070d14b8, #070d14e8), url('../images/archive.svg');
+    background-position: center;
+    background-size: cover;
+}
+#welcome::backdrop { background: transparent; }
+#welcome[open] { display: grid; place-items: center; }
+body:has(#welcome[open]) { overflow: hidden; }
+.welcome-content { width: min(100%, 52rem); }
+.welcome-label { color: var(--muted); font: .75rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .2em; }
+.print-frame {
+    position: relative; width: clamp(5rem, 23vmin, 11rem); margin: clamp(1rem, 4vh, 3rem) auto;
+    color: var(--accent); background: repeating-linear-gradient(transparent 0 7px, #8dd9ed0a 7px 8px);
+}
+.print-frame svg { display: block; width: 100%; }
+.print-ridges { filter: drop-shadow(0 0 4px #8dd9ed55); }
+.print-frame::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; opacity: 0;
+    background: var(--accent); box-shadow: 0 0 12px var(--accent), 0 -8px 24px #8dd9ed99;
+}
+#welcome-title { margin: 0; font-size: clamp(1.6rem, 9vw, 5.8rem); line-height: 1.08; letter-spacing: -.045em; }
+#welcome-title span { color: var(--accent); }
+#welcome-tagline { margin: .8rem 0 clamp(1rem, 4vh, 2.5rem); color: #c9d8df; font: italic clamp(1rem, 3vw, 1.5rem) Georgia, serif; }
+#welcome button { width: fit-content; margin: auto; }
+@media (prefers-reduced-motion: no-preference) {
+    #welcome[open] .print-ridges { animation: print-reveal 1.2s ease-in-out both; }
+    #welcome[open] .print-frame::after { animation: print-scan 1.2s ease-in-out both; }
+    #welcome[open] h2 { animation: welcome-rise .65s .65s both; }
+    #welcome[open] p { animation: welcome-rise .6s 1s both; }
+    #welcome.leaving { opacity: 0; transition: opacity .32s ease; }
+}
+@keyframes print-reveal { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes print-scan { 10%, 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
+@keyframes welcome-rise { from { opacity: 0; transform: translateY(.6rem); } }

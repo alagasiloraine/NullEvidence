@@ -1,0 +1,34 @@
+@model NullEvidence.ViewModels.DifficultySelectionViewModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "Select difficulty";
+    ViewData["MotionClass"] = Model.ReducedMotion ? "still" : "";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/case-files.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/difficulty.css" asp-append-version="true" />
+}
+<div class="files">
+    <a class="game-button back" asp-controller="Home" asp-action="Index">Main menu</a>
+    <h1>Select difficulty</h1>
+    <div class="levels">
+        @foreach (var card in Model.Levels)
+        {
+            var difficulty = card.Difficulty;
+            <article class="folder level" aria-labelledby="level-@difficulty.Level">
+                <div class="stamp">Level @difficulty.DisplayOrder.ToString("00")</div>
+                <h2 id="level-@difficulty.Level">@difficulty.DisplayName</h2>
+                <strong>@difficulty.DetectiveRank</strong>
+                <p>@difficulty.Description</p>
+                <div class="stamp">SQL concepts</div>
+                <p class="concepts">@string.Join(" · ", difficulty.SqlConcepts)</p>
+                <dl>
+                    <div><dt>Complexity</dt><dd>@difficulty.Complexity</dd></div>
+                    <div><dt>Available cases</dt><dd>@card.AvailableCases of @card.TotalCases</dd></div>
+                </dl>
+                <a class="game-button @(card.AvailableCases > 0 ? "primary" : "")" asp-action="Index"
+                   asp-route-difficulty="@difficulty.Level" aria-label="View cases: @difficulty.Level">View cases</a>
+            </article>
+        }
+    </div>
+</div>

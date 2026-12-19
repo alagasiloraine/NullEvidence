@@ -1,0 +1,28 @@
+{
+  "caseId": "003",
+  "culpritId": "R12",
+  "suspectIds": ["R11", "R12", "R13"],
+  "proofGroups": [
+    {"alternatives": [["Documents:204"]]},
+    {"alternatives": [["Employees:12", "ArchiveAccess:305", "ArchiveAccess:306", "DocumentActivity:407"]]},
+    {"alternatives": [["DocumentActivity:408", "DocumentActivity:409", "DocumentActivity:411"]]}
+  ],
+  "motive": "Caleb Torres wanted to delay the morning review of his duplicate travel claim. His signed notice shows that he knew both the hearing date and the filing requirement.",
+  "method": "Torres moved the original to Box 8 inside the archive and manually declared it returned to C4. His own move record and the later physical scan agree on Box 8. His declaration contradicts both.",
+  "timelineDate": "10 September 2026 / Halcyon local time",
+  "timelineLocal": {
+    "18:18": "Nina Flores returns the audit. A shelf scan confirms its presence two minutes later.",
+    "19:04": "Torres enters and checks out the expense summary at 19:06.",
+    "19:09": "Torres opens the audit and signs the hold notice.",
+    "19:13": "He moves the folder to Box 8.",
+    "19:16": "He declares it returned to C4, then leaves at 19:23.",
+    "19:48": "Julia Mendoza checks out a different document.",
+    "20:15": "Inventory detects the original in Box 8."
+  },
+  "misdirection": [
+    "Nina's return was confirmed by a physical scan.",
+    "Julia was the last visitor, but her loan was for the meeting pack.",
+    "The approved overnight loan covered the expense summary, not the audit."
+  ],
+  "closingMessage": "The supervisor recovered the folder from Box 8 in time for the review. The entry on the shelf register now carries a correction and your case number."
+}

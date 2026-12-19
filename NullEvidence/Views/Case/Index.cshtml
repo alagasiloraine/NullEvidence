@@ -1,0 +1,67 @@
+@model NullEvidence.ViewModels.CaseSelectionViewModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "Case files";
+    ViewData["MotionClass"] = Model.ReducedMotion ? "still" : "";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/case-files.css" asp-append-version="true" />
+}
+<div class="files">
+    @if (Model.SelectedDifficulty is { } level)
+    {
+        <a class="game-button back" asp-action="Difficulty">Select difficulty</a>
+        <h1>@level case files</h1>
+    }
+    else
+    {
+        <a class="game-button back" asp-controller="Home" asp-action="Index">Main menu</a>
+        <h1>Case files</h1>
+    }
+    <nav class="case-filters" aria-label="Filter cases by difficulty">
+        <a asp-action="Index" aria-current="@(Model.SelectedDifficulty is null ? "page" : null)">All cases</a>
+        @foreach (var filter in Model.Filters)
+        {
+            <a asp-action="Index" asp-route-difficulty="@filter.Level"
+               aria-current="@(Model.SelectedDifficulty == filter.Level ? "page" : null)">@filter.DisplayName</a>
+        }
+    </nav>
+    @if (Model.Cases.Count == 0)
+    {
+        <p class="folder">Coming soon. No investigations have been released at this level yet.</p>
+    }
+    <div class="files-grid">
+        @foreach (var item in Model.Cases)
+        {
+            <article class="folder @(item.Available ? "available" : "locked")">
+                <div class="stamp case-heading">
+                    <span>Case @item.DisplayNumber</span>
+                    <span class="difficulty-badge">@item.Difficulty</span>
+                </div>
+                <h2>@item.Title</h2>
+                <p>@item.Summary</p>
+                <div class="stamp case-state">
+                    <span>@item.Status</span>
+                    @if (item.Released)
+                    {
+                        <span>@item.Completion</span>
+                    }
+                </div>
+                @if (item.Released && !item.Available && item.RequiredDisplayNumber != null)
+                {
+                    <p>Complete Case @item.RequiredDisplayNumber to unlock this investigation.</p>
+                }
+                @if (item.Available)
+                {
+                    <div class="case-actions">
+                        @if (item.Active)
+                        {
+                            <a class="action game-button primary" asp-controller="Investigation" asp-action="Workstation" asp-route-caseId="@item.Id">Resume Case @item.DisplayNumber</a>
+                        }
+                        <a class="action game-button @(item.Active ? "" : "primary")" asp-action="Introduction" asp-route-id="@item.Id">Open briefing</a>
+                    </div>
+                }
+            </article>
+        }
+    </div>
+</div>

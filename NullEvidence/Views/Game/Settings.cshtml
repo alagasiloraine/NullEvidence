@@ -1,0 +1,70 @@
+@model NullEvidence.ViewModels.SettingsViewModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "Settings";
+    ViewData["MotionClass"] = Model.ReducedMotion ? "still" : "";
+    var caseId = ViewContext.RouteData.Values["id"] as string;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/settings.css" asp-append-version="true" />
+}
+@if (ViewData["CaseNumber"] is string number)
+{
+    <a class="game-button back" asp-controller="Investigation" asp-action="Workstation" asp-route-caseId="@caseId">Back to Case @number</a>
+}
+else
+{
+    <a class="game-button back" asp-controller="Home" asp-action="Index">Main menu</a>
+}
+<h1 class="settings">Settings</h1>
+<form class="preferences" asp-controller="Game" asp-action="Settings" asp-route-id="@caseId" method="post">
+    <div class="categories" aria-label="Settings categories" role="group">
+        <button type="button" aria-controls="appearance">Appearance</button>
+        <button type="button" aria-controls="editor-settings">SQL editor</button>
+        <button type="button" aria-controls="audio-settings">Audio</button>
+    </div>
+    <div class="options">
+        <div asp-validation-summary="All" role="alert"></div>
+        <section id="appearance">
+            <h2>Appearance</h2>
+            <label asp-for="DisplayName">Investigator name</label>
+            <input asp-for="DisplayName" maxlength="32" required pattern=".*\S.*" />
+            <fieldset>
+                <legend>Accent color</legend>
+                <div class="swatches">
+                    @foreach (var color in Enum.GetValues<NullEvidence.Models.Game.AccentColor>())
+                    {
+                        <label data-accent="@color"><input type="radio" asp-for="Accent" id="accent-@color" value="@color" />@color</label>
+                    }
+                </div>
+            </fieldset>
+            <label class="toggle">Reduce motion<input asp-for="ReducedMotion" /></label>
+            <small>Skips the opening animation and reduces transitions.</small>
+        </section>
+        <section id="editor-settings">
+            <h2>SQL editor</h2>
+            <label asp-for="EditorFontSize">Font size <output for="EditorFontSize" id="size-value">@Model.EditorFontSize px</output></label>
+            <input asp-for="EditorFontSize" type="range" min="12" max="24" />
+            <label class="toggle">Hide line numbers<input asp-for="HideLineNumbers" /></label>
+            <label class="toggle">Disable word wrap<input asp-for="DisableWrap" /></label>
+            <div id="preview" aria-label="SQL preview"><div><b>SELECT</b> EmployeeId, FullName, Department</div><div><b>FROM</b> Employees</div><div><b>ORDER BY</b> FullName;</div></div>
+        </section>
+        <section id="audio-settings">
+            <h2>Audio</h2>
+            <label class="toggle">Ambient rain<input asp-for="AmbientRain" /></label>
+            <label class="toggle">Evidence and dispatch sounds<input asp-for="SoundEffects" /></label>
+            <label asp-for="Volume">Master volume <output for="Volume" id="volume-value">@Model.Volume%</output></label>
+            <input asp-for="Volume" type="range" min="0" max="100" />
+            <button type="button" class="game-button" id="test-sound">Preview chime</button>
+            <small>Rain starts after your first interaction on each page.</small>
+        </section>
+    </div>
+    <div class="settings-actions">
+        <button class="game-button" id="defaults" type="button">Restore defaults</button>
+        <span role="status" id="changes"></span>
+        <button class="game-button primary" type="submit">Save settings</button>
+    </div>
+</form>
+@section Scripts {
+    <script src="~/js/settings.js" asp-append-version="true"></script>
+}
